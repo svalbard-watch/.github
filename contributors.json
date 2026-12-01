@@ -6,7 +6,7 @@
             "swi-frontend": {
                 "url": "https://github.com/svalbard-watch",
                 "contributions": 227,
-                "percentage": 46.52
+                "percentage": 46.33
             },
             "swi-metobs-backend": {
                 "url": "https://github.com/svalbard-watch/swi-metobs-backend",
@@ -75,12 +75,12 @@
             },
             "swi-map-layers": {
                 "url": "https://github.com/svalbard-watch/swi-map-layers",
-                "contributions": 5,
+                "contributions": 6,
                 "percentage": 100.0
             },
             ".github": {
                 "url": "https://github.com/svalbard-watch/.github",
-                "contributions": 34,
+                "contributions": 35,
                 "percentage": 100.0
             },
             "SWI": {
@@ -134,7 +134,7 @@
                 "percentage": 100.0
             }
         },
-        "contributions": 2565,
+        "contributions": 2567,
         "name": "LouisPauchet",
         "type": "User"
     },
@@ -144,11 +144,11 @@
         "repos": {
             "swi-frontend": {
                 "url": "https://github.com/svalbard-watch",
-                "contributions": 261,
-                "percentage": 53.48
+                "contributions": 263,
+                "percentage": 53.67
             }
         },
-        "contributions": 261,
+        "contributions": 263,
         "name": "josselinonduty",
         "type": "User"
     },
