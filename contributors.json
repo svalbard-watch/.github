@@ -125,7 +125,7 @@
             },
             "umani-production-deployment": {
                 "url": "https://github.com/svalbard-watch/umani-production-deployment",
-                "contributions": 18,
+                "contributions": 20,
                 "percentage": 100.0
             },
             "swi-cron-base": {
@@ -134,7 +134,7 @@
                 "percentage": 100.0
             }
         },
-        "contributions": 2568,
+        "contributions": 2570,
         "name": "LouisPauchet",
         "type": "User"
     },
