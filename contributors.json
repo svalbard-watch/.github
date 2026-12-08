@@ -6,26 +6,26 @@
             "swi-frontend": {
                 "url": "https://github.com/svalbard-watch",
                 "contributions": 233,
-                "percentage": 46.88
+                "percentage": 46.79
             },
             "swi-metobs-backend": {
                 "url": "https://github.com/svalbard-watch/swi-metobs-backend",
-                "contributions": 197,
+                "contributions": 212,
                 "percentage": 100.0
             },
             "swi-metobs-caching": {
                 "url": "https://github.com/svalbard-watch/swi-metobs-caching",
-                "contributions": 996,
-                "percentage": 98.81
+                "contributions": 1010,
+                "percentage": 98.83
             },
             "swi-mapcache-seaice": {
                 "url": "https://github.com/svalbard-watch/swi-mapcache-seaice",
-                "contributions": 70,
+                "contributions": 79,
                 "percentage": 100.0
             },
             "swi-elevationapi": {
                 "url": "https://github.com/svalbard-watch/swi-elevationapi",
-                "contributions": 55,
+                "contributions": 60,
                 "percentage": 100.0
             },
             "swi-deegree3-configuration": {
@@ -40,12 +40,12 @@
             },
             "swi-aromearctic-caching": {
                 "url": "https://github.com/svalbard-watch/swi-aromearctic-caching",
-                "contributions": 49,
+                "contributions": 55,
                 "percentage": 100.0
             },
             "swi-metobs-station-configuration": {
                 "url": "https://github.com/svalbard-watch/swi-metobs-station-configuration",
-                "contributions": 27,
+                "contributions": 32,
                 "percentage": 100.0
             },
             "deployment_dev_env": {
@@ -55,22 +55,22 @@
             },
             "swi-mapproxy": {
                 "url": "https://github.com/svalbard-watch/swi-mapproxy",
-                "contributions": 51,
+                "contributions": 61,
                 "percentage": 100.0
             },
             "swi-mapproxy-configuration": {
                 "url": "https://github.com/svalbard-watch/swi-mapproxy-configuration",
-                "contributions": 45,
+                "contributions": 58,
                 "percentage": 100.0
             },
             "swi-titiller": {
                 "url": "https://github.com/svalbard-watch/swi-titiller",
-                "contributions": 32,
+                "contributions": 54,
                 "percentage": 100.0
             },
             "Private repositories": {
                 "url": "https://github.com/svalbard-watch",
-                "contributions": 27,
+                "contributions": 92,
                 "percentage": 100.0
             },
             "swi-map-layers": {
@@ -80,7 +80,7 @@
             },
             ".github": {
                 "url": "https://github.com/svalbard-watch/.github",
-                "contributions": 35,
+                "contributions": 37,
                 "percentage": 100.0
             },
             "SWI": {
@@ -110,31 +110,26 @@
             },
             "swi-avalanche-caching": {
                 "url": "https://github.com/svalbard-watch/swi-avalanche-caching",
-                "contributions": 531,
-                "percentage": 98.88
-            },
-            "swi-sentinel-processing": {
-                "url": "https://github.com/svalbard-watch/swi-sentinel-processing",
-                "contributions": 10,
-                "percentage": 100.0
+                "contributions": 537,
+                "percentage": 98.9
             },
             "swi-shared-workflows": {
                 "url": "https://github.com/svalbard-watch/swi-shared-workflows",
-                "contributions": 10,
+                "contributions": 25,
                 "percentage": 100.0
             },
             "umani-production-deployment": {
                 "url": "https://github.com/svalbard-watch/umani-production-deployment",
-                "contributions": 20,
+                "contributions": 23,
                 "percentage": 100.0
             },
             "swi-cron-base": {
                 "url": "https://github.com/svalbard-watch/swi-cron-base",
-                "contributions": 13,
+                "contributions": 15,
                 "percentage": 100.0
             }
         },
-        "contributions": 2609,
+        "contributions": 2791,
         "name": "LouisPauchet",
         "type": "User"
     },
@@ -144,11 +139,11 @@
         "repos": {
             "swi-frontend": {
                 "url": "https://github.com/svalbard-watch",
-                "contributions": 264,
-                "percentage": 53.12
+                "contributions": 265,
+                "percentage": 53.21
             }
         },
-        "contributions": 264,
+        "contributions": 265,
         "name": "josselinonduty",
         "type": "User"
     },
@@ -159,12 +154,12 @@
             "swi-metobs-caching": {
                 "url": "https://github.com/svalbard-watch/swi-metobs-caching",
                 "contributions": 12,
-                "percentage": 1.19
+                "percentage": 1.17
             },
             "swi-avalanche-caching": {
                 "url": "https://github.com/svalbard-watch/swi-avalanche-caching",
                 "contributions": 6,
-                "percentage": 1.12
+                "percentage": 1.1
             }
         },
         "contributions": 18,
