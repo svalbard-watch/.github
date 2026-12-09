@@ -8,18 +8,22 @@ body:
         Thanks for the idea. Every request is read and gets a reference to the team's internal
         tracking. Public repositories are visible to everyone: please don't include personal data.
   - type: textarea
+    id: wish
+    attributes:
+      label: What would you like?
+      description: 'A user story works well: "As a ..., I want ... so that ...".'
+    validations:
+      required: true
+  - type: textarea
     id: problem
     attributes:
       label: What problem would it solve?
       description: What are you trying to do, and what gets in the way today?
-    validations:
-      required: true
   - type: textarea
-    id: solution
+    id: scope
     attributes:
-      label: What would you like to happen?
-    validations:
-      required: true
+      label: Scope
+      description: What a first version needs, and what can wait.
   - type: textarea
     id: alternatives
     attributes:
