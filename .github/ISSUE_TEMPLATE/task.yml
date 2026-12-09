@@ -1,0 +1,21 @@
+name: Task (team)
+description: A piece of work for the team, in this repository
+type: Task
+body:
+  - type: textarea
+    id: work
+    attributes:
+      label: What needs to be done?
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      placeholder: |
+        - [ ] ...
+  - type: markdown
+    attributes:
+      value: |
+        The nightly tracker links this issue to a central issue in swi-maintenance and adds it to
+        the SWI Roadmap. In a public repository, keep internal plans out of the text.
