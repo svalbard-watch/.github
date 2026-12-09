@@ -1,0 +1,38 @@
+name: Feature request
+description: An idea that would make Svalbard Watch more useful
+type: Feature
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea. Every request is read and gets a reference to the team's internal
+        tracking. Public repositories are visible to everyone: please don't include personal data.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would it solve?
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: What would you like to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you have considered
+  - type: textarea
+    id: context
+    attributes:
+      label: Other context
+      description: Screenshots, links, examples from other services.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Before you submit
+      options:
+        - label: This request contains no personal data or confidential information.
+          required: true
