@@ -55,7 +55,7 @@
             },
             "swi-mapproxy": {
                 "url": "https://github.com/svalbard-watch/swi-mapproxy",
-                "contributions": 66,
+                "contributions": 70,
                 "percentage": 100.0
             },
             "swi-mapproxy-configuration": {
@@ -70,7 +70,7 @@
             },
             "Private repositories": {
                 "url": "https://github.com/svalbard-watch",
-                "contributions": 109,
+                "contributions": 153,
                 "percentage": 100.0
             },
             "swi-map-layers": {
@@ -80,17 +80,12 @@
             },
             ".github": {
                 "url": "https://github.com/svalbard-watch/.github",
-                "contributions": 39,
+                "contributions": 42,
                 "percentage": 100.0
             },
             "SWI": {
                 "url": "https://github.com/svalbard-watch/SWI",
-                "contributions": 30,
-                "percentage": 100.0
-            },
-            "srm-riskmap-backend": {
-                "url": "https://github.com/svalbard-watch/srm-riskmap-backend",
-                "contributions": 4,
+                "contributions": 36,
                 "percentage": 100.0
             },
             "postgis": {
@@ -115,21 +110,21 @@
             },
             "swi-shared-workflows": {
                 "url": "https://github.com/svalbard-watch/swi-shared-workflows",
-                "contributions": 32,
+                "contributions": 34,
                 "percentage": 100.0
             },
             "umani-production-deployment": {
                 "url": "https://github.com/svalbard-watch/umani-production-deployment",
-                "contributions": 25,
+                "contributions": 28,
                 "percentage": 100.0
             },
             "swi-cron-base": {
                 "url": "https://github.com/svalbard-watch/swi-cron-base",
-                "contributions": 20,
+                "contributions": 22,
                 "percentage": 100.0
             }
         },
-        "contributions": 2869,
+        "contributions": 2929,
         "name": "LouisPauchet",
         "type": "User"
     },
