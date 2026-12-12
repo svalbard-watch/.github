@@ -5,8 +5,8 @@
         "repos": {
             "swi-frontend": {
                 "url": "https://github.com/svalbard-watch",
-                "contributions": 233,
-                "percentage": 46.79
+                "contributions": 235,
+                "percentage": 47.0
             },
             "swi-metobs-backend": {
                 "url": "https://github.com/svalbard-watch/swi-metobs-backend",
@@ -70,7 +70,7 @@
             },
             "Private repositories": {
                 "url": "https://github.com/svalbard-watch",
-                "contributions": 155,
+                "contributions": 157,
                 "percentage": 100.0
             },
             "swi-map-layers": {
@@ -95,7 +95,7 @@
             },
             "swi-production-deployment": {
                 "url": "https://github.com/svalbard-watch/swi-production-deployment",
-                "contributions": 117,
+                "contributions": 123,
                 "percentage": 100.0
             },
             "swi-wavewatch-caching": {
@@ -124,7 +124,7 @@
                 "percentage": 100.0
             }
         },
-        "contributions": 2931,
+        "contributions": 2941,
         "name": "LouisPauchet",
         "type": "User"
     },
@@ -135,7 +135,7 @@
             "swi-frontend": {
                 "url": "https://github.com/svalbard-watch",
                 "contributions": 265,
-                "percentage": 53.21
+                "percentage": 53.0
             }
         },
         "contributions": 265,
