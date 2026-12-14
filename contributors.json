@@ -5,8 +5,8 @@
         "repos": {
             "swi-frontend": {
                 "url": "https://github.com/svalbard-watch",
-                "contributions": 236,
-                "percentage": 47.01
+                "contributions": 237,
+                "percentage": 47.12
             },
             "swi-metobs-backend": {
                 "url": "https://github.com/svalbard-watch/swi-metobs-backend",
@@ -105,7 +105,7 @@
             },
             "swi-avalanche-caching": {
                 "url": "https://github.com/svalbard-watch/swi-avalanche-caching",
-                "contributions": 550,
+                "contributions": 551,
                 "percentage": 98.92
             },
             "swi-shared-workflows": {
@@ -124,7 +124,7 @@
                 "percentage": 100.0
             }
         },
-        "contributions": 2955,
+        "contributions": 2957,
         "name": "LouisPauchet",
         "type": "User"
     },
@@ -135,7 +135,7 @@
             "swi-frontend": {
                 "url": "https://github.com/svalbard-watch",
                 "contributions": 266,
-                "percentage": 52.99
+                "percentage": 52.88
             }
         },
         "contributions": 266,
