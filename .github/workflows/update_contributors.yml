@@ -37,7 +37,9 @@ jobs:
       # The default token only sees this (public) repository. To include the private
       # repositories, install a GitHub App with read-only Metadata on them and set the
       # CONTRIBUTORS_APP_CLIENT_ID variable and CONTRIBUTORS_APP_KEY secret; until then
-      # the run falls back to the public repositories. The token lives for one hour.
+      # the run falls back to the public repositories. The same App also needs the
+      # organisation permission "Members: read" so the swtesters team can be listed.
+      # The token lives for one hour.
       - name: Create a token that can read the private repositories
         id: app-token
         if: ${{ vars.CONTRIBUTORS_APP_CLIENT_ID != '' }}
@@ -47,14 +49,16 @@ jobs:
           private-key: ${{ secrets.CONTRIBUTORS_APP_KEY }}
           # Without `owner` the token is scoped to this repository only. Organisation-wide on
           # purpose: every private repository must be counted, including ones created later,
-          # and the token is limited to read-only Metadata and lives for one hour.
+          # and the token is limited to read-only Metadata and Members and lives for one hour.
           owner: ${{ github.repository_owner }} # zizmor: ignore[github-app]
           permission-metadata: read
+          permission-members: read
 
       - name: Fetch and update contributors
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
           ORG_NAME: ${{ github.repository_owner }}
+          HAVE_APP_TOKEN: ${{ steps.app-token.outcome == 'success' }}
         run: |
           python - <<'EOF'
           import os
@@ -99,7 +103,9 @@ jobs:
           # the Bots table - everything else classified as a bot (either way, above) is
           # dropped from both outputs entirely, not just hidden from the README.
           KNOWN_BOT_LOGINS = {"actions-user", "snyk-bot", "github-actions", "github-actions[bot]"}
-          ALLOWED_BOT_LOGINS = {"polar-worker"}
+          # polar-worker is a plain user account; polar-night-shift is a GitHub App, whose
+          # contributor login carries the [bot] suffix.
+          ALLOWED_BOT_LOGINS = {"polar-worker", "polar-night-shift[bot]"}
 
           def is_bot(contributor):
               login = contributor["login"]
@@ -177,43 +183,91 @@ jobs:
           sorted_contributors = sorted(contributors.items(), key=lambda x: x[1]["contributions"], reverse=True)
           sorted_bots = sorted(bots.items(), key=lambda x: x[1]["contributions"], reverse=True)
 
-          def write_table(f, entries):
-              f.write("| Avatar | Username | Repositories | Contributions |\n|---------|-----------|-----------------|-----------------|\n")
-              for login, info in entries:
-                  repos_list = ", ".join(
-                      f"[{repo_name}]({info['repos'][repo_name]['url']}) ({info['repos'][repo_name]['contributions']})"
-                      for repo_name in info["repos"]
-                  )
-                  f.write(f"| <img src='{info['avatar_url']}' width='50'> | [{login}]({info['html_url']}) | {repos_list} | {info['contributions']} |\n")
+          # Testers: members of the swtesters team who have no contributions in any repository
+          # (they are in neither `contributors` nor `bots`). Listing team members needs the
+          # App's read-only Members permission, so with the App token an API error fails the
+          # run; with the default token the team is not visible and the list stays empty.
+          TESTER_TEAM = "swtesters"
+          members = fetch_pages(
+              f"https://api.github.com/orgs/{org}/teams/{TESTER_TEAM}/members",
+              strict=os.getenv("HAVE_APP_TOKEN") == "true",
+          )
+          testers = {}
+          for member in members:
+              login = member["login"]
+              if is_bot(member) or login in contributors:
+                  continue
+              testers[login] = {
+                  "html_url": member["html_url"],
+                  "avatar_url": member["avatar_url"],
+                  "repos": {
+                      "Testers": {"url": ORG_URL, "contributions": 0, "percentage": 0}
+                  },
+                  "contributions": 0
+              }
+          sorted_testers = sorted(testers.items(), key=lambda x: x[0].lower())
 
-          # Generate markdown table with introduction
-          with open("profile/README.md", "w") as f:
-              f.write("# Svalbard Weather Information\n\n")
-              f.write("A trip planning web app for Svalbard, designed to provide real time weather information and forecast and help you plan your adventures safely and efficiently.\n\n")
-              f.write("Thank you to all our contributors for your hard work and dedication!\n\n")
-              f.write("Any bug report or general issues can be reported on [svalbard-watch/SWI](https://github.com/svalbard-watch/SWI).\n\n")
-              f.write("## Our Contributors\n\n")
-              f.write("Here is a list of our contributors, the repositories they have contributed to, and their total contributions:\n\n")
-              write_table(f, sorted_contributors)
+          MEDALS = ["\U0001F947", "\U0001F948", "\U0001F949"]
+
+          def avatar(login, info):
+              return (f"<a href='{info['html_url']}'><img src='{info['avatar_url']}' "
+                      f"width='50' height='50' alt='{login}'></a>")
+
+          def write_table(f, entries, medals=False):
+              f.write("| | Contributor | Repositories | Contributions |\n")
+              f.write("|:-:|:--|:--|--:|\n")
+              for rank, (login, info) in enumerate(entries):
+                  medal = f"{MEDALS[rank]} " if medals and rank < len(MEDALS) and login in contributors else ""
+                  if login in testers:
+                      repos_list = f"\U0001F9EA [Tester]({ORG_URL})"
+                      total = "\u2014"
+                  else:
+                      repos_list = "<br>".join(
+                          f"[{name}]({r['url']}) \u00b7 {r['contributions']} ({r['percentage']:g}%)"
+                          for name, r in info["repos"].items()
+                      )
+                      total = f"**{info['contributions']}**"
+                  f.write(f"| {avatar(login, info)} | {medal}[**{login}**]({info['html_url']}) "
+                          f"| {repos_list} | {total} |\n")
+
+          def badge(label, value, color):
+              return f"<img alt='{label}' src='https://img.shields.io/badge/{label}-{value}-{color}?style=flat-square'>"
+
+          # Generate the profile README
+          with open("profile/README.md", "w", encoding="utf-8") as f:
+              f.write("<h1 align=\"center\">\U0001F3D4\uFE0F Svalbard Weather Information</h1>\n\n")
+              f.write("<p align=\"center\">A trip planning web app for Svalbard, designed to provide real time weather information and forecast and help you plan your adventures safely and efficiently.</p>\n\n")
+              f.write("<p align=\"center\">\n")
+              f.write(f"  {badge('contributors', len(contributors), 'blue')}\n")
+              f.write(f"  {badge('testers', len(testers), 'green')}\n")
+              f.write("</p>\n\n")
+              f.write("> \U0001F499 Thank you to all our contributors and testers for your hard work and dedication!\n\n")
+              f.write("\U0001F41B Any bug report or general issue can be reported on [svalbard-watch/SWI](https://github.com/svalbard-watch/SWI).\n\n")
+              f.write("---\n\n")
+              f.write("## \U0001F64C Our Contributors\n\n")
+              f.write("The people behind the project, the repositories they have contributed to (with their share of each repository), and their total contributions. Members of our testers team (\U0001F9EA) who help us by testing without contributing code are listed at the end:\n\n")
+              write_table(f, sorted_contributors + sorted_testers, medals=True)
 
               if sorted_bots:
-                  f.write("\n## Our Bots\n\n")
+                  f.write("\n## \U0001F916 Our Bots\n\n")
                   f.write("Automation that also contributes directly:\n\n")
                   write_table(f, sorted_bots)
 
           contribs = []
-          for login, info in sorted_contributors + sorted_bots:
+          for login, info in sorted_contributors + sorted_testers + sorted_bots:
               infoc = info.copy()
               infoc["name"] = login
-              infoc["type"] = "Bot" if login in bots else "User"
+              infoc["type"] = "Bot" if login in bots else "Tester" if login in testers else "User"
               contribs.append(infoc)
 
           with open('contributors.json', 'w', encoding='utf-8') as f:
               json.dump(contribs, f, ensure_ascii=False, indent=4)
 
-          print(f"Updated profile/README.md with {len(contributors)} contributors and {len(bots)} bots ({private_seen} private repositories included).")
+          print(f"Updated profile/README.md with {len(contributors)} contributors, {len(testers)} testers and {len(bots)} bots ({private_seen} private repositories included).")
           if private_seen == 0:
               print("No private repository was visible: the token only sees public repositories.")
+          if not members:
+              print(f"No members found in the {TESTER_TEAM} team: the token may not be allowed to list them.")
 
           EOF
 
