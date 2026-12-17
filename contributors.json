@@ -11,22 +11,22 @@
             "swi-metobs-backend": {
                 "url": "https://github.com/svalbard-watch/swi-metobs-backend",
                 "contributions": 217,
-                "percentage": 100.0
+                "percentage": 97.31
             },
             "swi-metobs-caching": {
                 "url": "https://github.com/svalbard-watch/swi-metobs-caching",
                 "contributions": 1016,
-                "percentage": 98.83
+                "percentage": 98.45
             },
             "swi-mapcache-seaice": {
                 "url": "https://github.com/svalbard-watch/swi-mapcache-seaice",
                 "contributions": 84,
-                "percentage": 100.0
+                "percentage": 97.67
             },
             "swi-elevationapi": {
                 "url": "https://github.com/svalbard-watch/swi-elevationapi",
                 "contributions": 65,
-                "percentage": 100.0
+                "percentage": 91.55
             },
             "swi-deegree3-configuration": {
                 "url": "https://github.com/svalbard-watch/swi-deegree3-configuration",
@@ -41,7 +41,7 @@
             "swi-aromearctic-caching": {
                 "url": "https://github.com/svalbard-watch/swi-aromearctic-caching",
                 "contributions": 60,
-                "percentage": 100.0
+                "percentage": 90.91
             },
             "swi-metobs-station-configuration": {
                 "url": "https://github.com/svalbard-watch/swi-metobs-station-configuration",
@@ -66,7 +66,7 @@
             "swi-titiller": {
                 "url": "https://github.com/svalbard-watch/swi-titiller",
                 "contributions": 54,
-                "percentage": 100.0
+                "percentage": 84.38
             },
             "Private repositories": {
                 "url": "https://github.com/svalbard-watch",
@@ -80,7 +80,7 @@
             },
             ".github": {
                 "url": "https://github.com/svalbard-watch/.github",
-                "contributions": 42,
+                "contributions": 44,
                 "percentage": 100.0
             },
             "SWI": {
@@ -106,7 +106,7 @@
             "swi-avalanche-caching": {
                 "url": "https://github.com/svalbard-watch/swi-avalanche-caching",
                 "contributions": 551,
-                "percentage": 98.92
+                "percentage": 97.52
             },
             "swi-shared-workflows": {
                 "url": "https://github.com/svalbard-watch/swi-shared-workflows",
@@ -121,10 +121,10 @@
             "swi-cron-base": {
                 "url": "https://github.com/svalbard-watch/swi-cron-base",
                 "contributions": 22,
-                "percentage": 100.0
+                "percentage": 84.62
             }
         },
-        "contributions": 2978,
+        "contributions": 2980,
         "name": "LouisPauchet",
         "type": "User"
     },
@@ -149,16 +149,79 @@
             "swi-metobs-caching": {
                 "url": "https://github.com/svalbard-watch/swi-metobs-caching",
                 "contributions": 12,
-                "percentage": 1.17
+                "percentage": 1.16
             },
             "swi-avalanche-caching": {
                 "url": "https://github.com/svalbard-watch/swi-avalanche-caching",
                 "contributions": 6,
-                "percentage": 1.08
+                "percentage": 1.06
             }
         },
         "contributions": 18,
         "name": "JulesBoulard",
         "type": "User"
+    },
+    {
+        "html_url": "https://github.com/bacchinl",
+        "avatar_url": "https://avatars.githubusercontent.com/u/223458525?v=4",
+        "repos": {
+            "Testers": {
+                "url": "https://github.com/svalbard-watch",
+                "contributions": 0,
+                "percentage": 0
+            }
+        },
+        "contributions": 0,
+        "name": "bacchinl",
+        "type": "Tester"
+    },
+    {
+        "html_url": "https://github.com/apps/polar-night-shift",
+        "avatar_url": "https://avatars.githubusercontent.com/in/6107865?v=4",
+        "repos": {
+            "swi-metobs-backend": {
+                "url": "https://github.com/svalbard-watch/swi-metobs-backend",
+                "contributions": 6,
+                "percentage": 2.69
+            },
+            "swi-metobs-caching": {
+                "url": "https://github.com/svalbard-watch/swi-metobs-caching",
+                "contributions": 4,
+                "percentage": 0.39
+            },
+            "swi-mapcache-seaice": {
+                "url": "https://github.com/svalbard-watch/swi-mapcache-seaice",
+                "contributions": 2,
+                "percentage": 2.33
+            },
+            "swi-elevationapi": {
+                "url": "https://github.com/svalbard-watch/swi-elevationapi",
+                "contributions": 6,
+                "percentage": 8.45
+            },
+            "swi-aromearctic-caching": {
+                "url": "https://github.com/svalbard-watch/swi-aromearctic-caching",
+                "contributions": 6,
+                "percentage": 9.09
+            },
+            "swi-titiller": {
+                "url": "https://github.com/svalbard-watch/swi-titiller",
+                "contributions": 10,
+                "percentage": 15.62
+            },
+            "swi-avalanche-caching": {
+                "url": "https://github.com/svalbard-watch/swi-avalanche-caching",
+                "contributions": 8,
+                "percentage": 1.42
+            },
+            "swi-cron-base": {
+                "url": "https://github.com/svalbard-watch/swi-cron-base",
+                "contributions": 4,
+                "percentage": 15.38
+            }
+        },
+        "contributions": 46,
+        "name": "polar-night-shift[bot]",
+        "type": "Bot"
     }
 ]
