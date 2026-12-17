@@ -211,7 +211,7 @@ jobs:
 
           def avatar(login, info):
               return (f"<a href='{info['html_url']}'><img src='{info['avatar_url']}' "
-                      f"width='80' height='80' alt='{login}'></a>")
+                      f"width='56' height='56' alt='{login}'></a>")
 
           def write_table(f, entries, medals=False):
               # The non-breaking spaces give the first column a minimum width, otherwise the
