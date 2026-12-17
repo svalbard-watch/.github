@@ -214,8 +214,11 @@ jobs:
                       f"width='80' height='80' alt='{login}'></a>")
 
           def write_table(f, entries, medals=False):
-              f.write("| | Contributor | Repositories | Contributions |\n")
-              f.write("|:-:|:--|:--|--:|\n")
+              # The non-breaking spaces give the first column a minimum width, otherwise the
+              # table squeezes it and the avatars are scaled down to a few pixels.
+              pad = "&nbsp;" * 6
+              f.write(f"| {pad}Contributor{pad} | Repositories | Contributions |\n")
+              f.write("|:-:|:--|--:|\n")
               for rank, (login, info) in enumerate(entries):
                   medal = f"{MEDALS[rank]} " if medals and rank < len(MEDALS) and login in contributors else ""
                   if login in testers:
@@ -229,7 +232,7 @@ jobs:
                           for name, r in info["repos"].items()
                       )
                       total = f"**{info['contributions']}**"
-                  f.write(f"| {avatar(login, info)} | {medal}[**{login}**]({info['html_url']}) "
+                  f.write(f"| {avatar(login, info)}<br>{medal}[**{login}**]({info['html_url']}) "
                           f"| {repos_list} | {total} |\n")
 
           def badge(label, value, color):
