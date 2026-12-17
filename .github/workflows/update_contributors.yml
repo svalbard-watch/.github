@@ -36,17 +36,17 @@ jobs:
 
       # The default token only sees this (public) repository. To include the private
       # repositories, install a GitHub App with read-only Metadata on them and set the
-      # CONTRIBUTORS_APP_CLIENT_ID variable and CONTRIBUTORS_APP_KEY secret; until then
+      # SWI_APP_CLIENT_ID variable and SWI_APP_PRIVATE_KEY secret; until then
       # the run falls back to the public repositories. The same App also needs the
       # organisation permission "Members: read" so the swtesters team can be listed.
       # The token lives for one hour.
       - name: Create a token that can read the private repositories
         id: app-token
-        if: ${{ vars.CONTRIBUTORS_APP_CLIENT_ID != '' }}
+        if: ${{ vars.SWI_APP_CLIENT_ID != '' }}
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
-          client-id: ${{ vars.CONTRIBUTORS_APP_CLIENT_ID }}
-          private-key: ${{ secrets.CONTRIBUTORS_APP_KEY }}
+          client-id: ${{ vars.SWI_APP_CLIENT_ID }}
+          private-key: ${{ secrets.SWI_APP_PRIVATE_KEY }}
           # Without `owner` the token is scoped to this repository only. Organisation-wide on
           # purpose: every private repository must be counted, including ones created later,
           # and the token is limited to read-only Metadata and Members and lives for one hour.
