@@ -211,7 +211,7 @@ jobs:
 
           def avatar(login, info):
               return (f"<a href='{info['html_url']}'><img src='{info['avatar_url']}' "
-                      f"width='50' height='50' alt='{login}'></a>")
+                      f"width='80' height='80' alt='{login}'></a>")
 
           def write_table(f, entries, medals=False):
               f.write("| | Contributor | Repositories | Contributions |\n")
@@ -237,7 +237,7 @@ jobs:
 
           # Generate the profile README
           with open("profile/README.md", "w", encoding="utf-8") as f:
-              f.write("<h1 align=\"center\">\U0001F3D4\uFE0F Svalbard Weather Information</h1>\n\n")
+              f.write("<h1 align=\"center\">\U0001F3D4\uFE0F Svalbard Watch</h1>\n\n")
               f.write("<p align=\"center\">A trip planning web app for Svalbard, designed to provide real time weather information and forecast and help you plan your adventures safely and efficiently.</p>\n\n")
               f.write("<p align=\"center\">\n")
               f.write(f"  {badge('contributors', len(contributors), 'blue')}\n")
