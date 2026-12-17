@@ -222,8 +222,10 @@ jobs:
                       repos_list = f"\U0001F9EA [Tester]({ORG_URL})"
                       total = "\u2014"
                   else:
-                      repos_list = ",".join(
-                          f"[{name}]({r['url']}) \u00b7 {r['contributions']} ({r['percentage']:g}%)"
+                      # One compact chip per repository, flowing on the same line and
+                      # wrapping only between chips (non-breaking spaces inside a chip)
+                      repos_list = " &nbsp;\u00b7&nbsp; ".join(
+                          f"[{name.replace(' ', '&nbsp;')}]({r['url']})&nbsp;<sub>{r['contributions']}&nbsp;\u00b7&nbsp;{r['percentage']:.0f}%</sub>"
                           for name, r in info["repos"].items()
                       )
                       total = f"**{info['contributions']}**"
