@@ -222,7 +222,7 @@ jobs:
                       repos_list = f"\U0001F9EA [Tester]({ORG_URL})"
                       total = "\u2014"
                   else:
-                      repos_list = "<br>".join(
+                      repos_list = ",".join(
                           f"[{name}]({r['url']}) \u00b7 {r['contributions']} ({r['percentage']:g}%)"
                           for name, r in info["repos"].items()
                       )
