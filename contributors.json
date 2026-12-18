@@ -80,7 +80,7 @@
             },
             ".github": {
                 "url": "https://github.com/svalbard-watch/.github",
-                "contributions": 44,
+                "contributions": 49,
                 "percentage": 100.0
             },
             "SWI": {
@@ -124,7 +124,7 @@
                 "percentage": 84.62
             }
         },
-        "contributions": 2980,
+        "contributions": 2985,
         "name": "LouisPauchet",
         "type": "User"
     },
@@ -173,6 +173,20 @@
         },
         "contributions": 0,
         "name": "bacchinl",
+        "type": "Tester"
+    },
+    {
+        "html_url": "https://github.com/LNonhoff",
+        "avatar_url": "https://avatars.githubusercontent.com/u/78037144?v=4",
+        "repos": {
+            "Testers": {
+                "url": "https://github.com/svalbard-watch",
+                "contributions": 0,
+                "percentage": 0
+            }
+        },
+        "contributions": 0,
+        "name": "LNonhoff",
         "type": "Tester"
     },
     {
