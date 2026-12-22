@@ -5,8 +5,8 @@
         "repos": {
             "swi-frontend": {
                 "url": "https://github.com/svalbard-watch",
-                "contributions": 277,
-                "percentage": 51.01
+                "contributions": 288,
+                "percentage": 51.89
             },
             "swi-metobs-backend": {
                 "url": "https://github.com/svalbard-watch/swi-metobs-backend",
@@ -25,8 +25,8 @@
             },
             "swi-elevationapi": {
                 "url": "https://github.com/svalbard-watch/swi-elevationapi",
-                "contributions": 65,
-                "percentage": 86.67
+                "contributions": 67,
+                "percentage": 84.81
             },
             "swi-deegree3-configuration": {
                 "url": "https://github.com/svalbard-watch/swi-deegree3-configuration",
@@ -80,7 +80,7 @@
             },
             ".github": {
                 "url": "https://github.com/svalbard-watch/.github",
-                "contributions": 49,
+                "contributions": 51,
                 "percentage": 100.0
             },
             "SWI": {
@@ -115,7 +115,7 @@
             },
             "umani-production-deployment": {
                 "url": "https://github.com/svalbard-watch/umani-production-deployment",
-                "contributions": 28,
+                "contributions": 38,
                 "percentage": 100.0
             },
             "swi-cron-base": {
@@ -124,7 +124,7 @@
                 "percentage": 80.65
             }
         },
-        "contributions": 3013,
+        "contributions": 3038,
         "name": "LouisPauchet",
         "type": "User"
     },
@@ -134,11 +134,11 @@
         "repos": {
             "swi-frontend": {
                 "url": "https://github.com/svalbard-watch",
-                "contributions": 266,
-                "percentage": 48.99
+                "contributions": 267,
+                "percentage": 48.11
             }
         },
-        "contributions": 266,
+        "contributions": 267,
         "name": "josselinonduty",
         "type": "User"
     },
@@ -210,8 +210,8 @@
             },
             "swi-elevationapi": {
                 "url": "https://github.com/svalbard-watch/swi-elevationapi",
-                "contributions": 10,
-                "percentage": 13.33
+                "contributions": 12,
+                "percentage": 15.19
             },
             "swi-aromearctic-caching": {
                 "url": "https://github.com/svalbard-watch/swi-aromearctic-caching",
@@ -239,7 +239,7 @@
                 "percentage": 19.35
             }
         },
-        "contributions": 74,
+        "contributions": 76,
         "name": "polar-night-shift[bot]",
         "type": "Bot"
     }
