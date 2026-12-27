@@ -139,7 +139,9 @@ jobs:
                   repo_name = api_name
                   repo_html_url = repo["html_url"]
               contributors_url = f"https://api.github.com/repos/{org}/{api_name}/contributors"
-              repo_contribs = fetch_pages(contributors_url, strict=False)
+              # strict: an API error fails the run and keeps the previous lists, instead of
+              # silently dropping people. An empty repository answers 204, which is no error.
+              repo_contribs = fetch_pages(contributors_url, strict=True)
               if repo_contribs:
 
                   for contributor in repo_contribs:
@@ -193,9 +195,13 @@ jobs:
               strict=os.getenv("HAVE_APP_TOKEN") == "true",
           )
           testers = {}
+          tester_logins = set()  # the whole team, including testers who also contribute code
           for member in members:
               login = member["login"]
-              if is_bot(member) or login in contributors:
+              if is_bot(member):
+                  continue
+              tester_logins.add(login)
+              if login in contributors:
                   continue
               testers[login] = {
                   "html_url": member["html_url"],
@@ -207,33 +213,73 @@ jobs:
               }
           sorted_testers = sorted(testers.items(), key=lambda x: x[0].lower())
 
-          MEDALS = ["\U0001F947", "\U0001F948", "\U0001F949"]
+          # contributors.json is read by the frontend: its structure, order and values must not
+          # change. Everything from here to the end of the README only affects the README.
+          VISIBLE_REPOS = 6  # the remaining repositories fold into a "+N more" toggle
 
           def avatar(login, info):
               return (f"<a href='{info['html_url']}'><img src='{info['avatar_url']}' "
                       f"width='56' height='56' alt='{login}'></a>")
 
-          def write_table(f, entries, medals=False):
-              # The non-breaking spaces give the first column a minimum width, otherwise the
-              # table squeezes it and the avatars are scaled down to a few pixels.
-              pad = "&nbsp;" * 6
-              f.write(f"| {pad}Contributor{pad} | Repositories | Contributions |\n")
-              f.write("|:-:|:--|--:|\n")
-              for rank, (login, info) in enumerate(entries):
-                  medal = f"{MEDALS[rank]} " if medals and rank < len(MEDALS) and login in contributors else ""
-                  if login in testers:
-                      repos_list = f"\U0001F9EA [Tester]({ORG_URL})"
-                      total = "\u2014"
-                  else:
-                      # One compact chip per repository, flowing on the same line and
-                      # wrapping only between chips (non-breaking spaces inside a chip)
-                      repos_list = " &nbsp;\u00b7&nbsp; ".join(
-                          f"[{name.replace(' ', '&nbsp;')}]({r['url']})&nbsp;<sub>{r['contributions']}&nbsp;\u00b7&nbsp;{r['percentage']:.0f}%</sub>"
-                          for name, r in info["repos"].items()
-                      )
-                      total = f"**{info['contributions']}**"
-                  f.write(f"| {avatar(login, info)}<br>{medal}[**{login}**]({info['html_url']}) "
-                          f"| {repos_list} | {total} |\n")
+          def repo_links(info):
+              """Every repository the person worked on, most active first, without numbers.
+              The anonymous private group is left out of the README (it stays in the JSON)."""
+              shown = [(name, r) for name, r in info["repos"].items() if name != PRIVATE_GROUP]
+              if not shown:  # only worked on private repositories: still credit the person
+                  return f"[Svalbard Watch app]({ORG_URL})"
+              ordered = sorted(shown, key=lambda x: (-x[1]["contributions"], x[0].lower()))
+              links = [f"<a href='{r['url']}'>{name.replace(' ', '&nbsp;')}</a>" for name, r in ordered]
+              separator = " \u00b7 "
+              text = separator.join(links[:VISIBLE_REPOS])
+              hidden = links[VISIBLE_REPOS:]
+              if hidden:
+                  text += f"<details><summary>+{len(hidden)} more</summary>{separator.join(hidden)}</details>"
+              return text
+
+          def roles(login):
+              found = []
+              if login in contributors:
+                  found.append("\U0001F4BB&nbsp;Code")
+              if login in tester_logins:
+                  found.append("\U0001F9EA&nbsp;Testing")
+              return "<br>".join(found)
+
+          # The non-breaking spaces give the first column a minimum width, otherwise the
+          # table squeezes it and the avatars are scaled down to a few pixels.
+          PAD = "&nbsp;" * 6
+
+          def person(login, info):
+              return f"{avatar(login, info)}<br>[**{login}**]({info['html_url']})"
+
+          def write_people(f, entries):
+              f.write(f"| {PAD}Contributor{PAD} | Role | Worked on |\n")
+              f.write("|:-:|:--|:--|\n")
+              for login, info in entries:
+                  worked_on = f"[Svalbard Watch app]({ORG_URL})" if login in testers else repo_links(info)
+                  f.write(f"| {person(login, info)} | {roles(login)} | {worked_on} |\n")
+
+          MAX_CONTACTS = 3  # people named per repository in the "Who to ask" table
+
+          def write_contacts(f):
+              """One row per repository, most active person first. Bots are left out, and so is
+              the anonymous private group, which visitors cannot ask about."""
+              by_repo = {}
+              for login, info in contributors.items():
+                  for name, r in info["repos"].items():
+                      if name != PRIVATE_GROUP:
+                          by_repo.setdefault(name, []).append((login, info["html_url"], r))
+              f.write("| Repository | Who to ask |\n")
+              f.write("|:--|:--|\n")
+              for name in sorted(by_repo, key=str.lower):
+                  people = sorted(by_repo[name], key=lambda x: (-x[2]["contributions"], x[0].lower()))
+                  contacts = ", ".join(f"[{login}]({url})" for login, url, _ in people[:MAX_CONTACTS])
+                  f.write(f"| [{name}]({people[0][2]['url']}) | {contacts} |\n")
+
+          def write_bots(f, entries):
+              f.write(f"| {PAD}Bot{PAD} | Worked on |\n")
+              f.write("|:-:|:--|\n")
+              for login, info in entries:
+                  f.write(f"| {person(login, info)} | {repo_links(info)} |\n")
 
           def badge(label, value, color):
               return f"<img alt='{label}' src='https://img.shields.io/badge/{label}-{value}-{color}?style=flat-square'>"
@@ -244,19 +290,26 @@ jobs:
               f.write("<p align=\"center\">A trip planning web app for Svalbard, designed to provide real time weather information and forecast and help you plan your adventures safely and efficiently.</p>\n\n")
               f.write("<p align=\"center\">\n")
               f.write(f"  {badge('contributors', len(contributors), 'blue')}\n")
-              f.write(f"  {badge('testers', len(testers), 'green')}\n")
+              f.write(f"  {badge('testers', len(tester_logins), 'green')}\n")
               f.write("</p>\n\n")
               f.write("> \U0001F499 Thank you to all our contributors and testers for your hard work and dedication!\n\n")
               f.write("\U0001F41B Any bug report or general issue can be reported on [svalbard-watch/SWI](https://github.com/svalbard-watch/SWI).\n\n")
               f.write("---\n\n")
               f.write("## \U0001F64C Our Contributors\n\n")
-              f.write("The people behind the project, the repositories they have contributed to (with their share of each repository), and their total contributions. Members of our testers team (\U0001F9EA) who help us by testing without contributing code are listed at the end:\n\n")
-              write_table(f, sorted_contributors + sorted_testers, medals=True)
+              f.write("The people behind the project, in alphabetical order, and what they have worked on:\n\n")
+              write_people(f, sorted(sorted_contributors + sorted_testers, key=lambda x: x[0].lower()))
+
+              if contributors:
+                  f.write("\n## \U0001F4AC Who to ask\n\n")
+                  f.write("Have a question about a repository? These people know it best, starting with the most active:\n\n")
+                  f.write("<details>\n<summary>Show all repositories</summary>\n\n")
+                  write_contacts(f)
+                  f.write("\n</details>\n")
 
               if sorted_bots:
                   f.write("\n## \U0001F916 Our Bots\n\n")
                   f.write("Automation that also contributes directly:\n\n")
-                  write_table(f, sorted_bots)
+                  write_bots(f, sorted_bots)
 
           contribs = []
           for login, info in sorted_contributors + sorted_testers + sorted_bots:
