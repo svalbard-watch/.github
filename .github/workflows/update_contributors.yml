@@ -236,8 +236,13 @@ jobs:
                   text += f"<details><summary>+{len(hidden)} more</summary>{separator.join(hidden)}</details>"
               return text
 
+          # GitHub logins shown as maintainers in the README. Edit this list by hand.
+          MAINTAINERS = {"LouisPauchet"}
+
           def roles(login):
               found = []
+              if login in MAINTAINERS:
+                  found.append("\U0001F9ED&nbsp;**Maintainer**")
               if login in contributors:
                   found.append("\U0001F4BB&nbsp;Code")
               if login in tester_logins:
