@@ -6,7 +6,7 @@
             "swi-frontend": {
                 "url": "https://github.com/svalbard-watch",
                 "contributions": 327,
-                "percentage": 55.05
+                "percentage": 54.87
             },
             "swi-metobs-backend": {
                 "url": "https://github.com/svalbard-watch/swi-metobs-backend",
@@ -139,11 +139,11 @@
         "repos": {
             "swi-frontend": {
                 "url": "https://github.com/svalbard-watch",
-                "contributions": 267,
-                "percentage": 44.95
+                "contributions": 269,
+                "percentage": 45.13
             }
         },
-        "contributions": 267,
+        "contributions": 269,
         "name": "josselinonduty",
         "type": "User"
     },
