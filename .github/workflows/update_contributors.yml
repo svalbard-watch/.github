@@ -38,7 +38,7 @@ jobs:
       # repositories, install a GitHub App with read-only Metadata on them and set the
       # SWI_APP_CLIENT_ID variable and SWI_APP_PRIVATE_KEY secret; until then
       # the run falls back to the public repositories. The same App also needs the
-      # organisation permission "Members: read" so the swtesters team can be listed.
+      # organisation permission "Members: read" so the swtesters and unisdpo teams can be listed.
       # The token lives for one hour.
       - name: Create a token that can read the private repositories
         id: app-token
@@ -57,6 +57,9 @@ jobs:
       - name: Fetch and update contributors
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
+          # Reads the commits of the public repositories, for the co-authors. The App token
+          # has no Contents permission, the default token can read any public repository.
+          PUBLIC_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ORG_NAME: ${{ github.repository_owner }}
           HAVE_APP_TOKEN: ${{ steps.app-token.outcome == 'success' }}
         run: |
@@ -86,6 +89,60 @@ jobs:
                   if len(batch) < 100:
                       return items
                   page += 1
+
+          COAUTHORS_QUERY = """
+          query($owner: String!, $name: String!, $cursor: String) {
+            repository(owner: $owner, name: $name) {
+              defaultBranchRef { target { ... on Commit {
+                history(first: 100, after: $cursor) {
+                  pageInfo { hasNextPage endCursor }
+                  nodes { authors(first: 20) { nodes { user { login url databaseId } } } }
+                }
+              } } }
+            }
+          }
+          """
+
+          def fetch_coauthors(repo_name):
+              """People credited by a "Co-authored-by" line on the default branch, in the format of
+              the /contributors endpoint, which only counts the main author of each commit. Emails
+              without a GitHub account and GitHub Apps are left out. An API error fails the run."""
+              found, cursor = {}, None
+              while True:
+                  response = requests.post(
+                      "https://api.github.com/graphql",
+                      json={"query": COAUTHORS_QUERY,
+                            "variables": {"owner": org, "name": repo_name, "cursor": cursor}},
+                      headers={"Authorization": f"bearer {os.getenv('PUBLIC_TOKEN')}"},
+                      timeout=30,
+                  )
+                  response.raise_for_status()
+                  payload = response.json()
+                  if payload.get("errors"):
+                      raise RuntimeError(f"Co-authors of {repo_name}: {payload['errors']}")
+                  branch = payload["data"]["repository"]["defaultBranchRef"]
+                  if branch is None:  # empty repository
+                      return []
+                  history = branch["target"]["history"]
+                  for commit in history["nodes"]:
+                      # The main author comes first. The same person can be listed twice, with two emails.
+                      users = [author["user"] for author in commit["authors"]["nodes"]]
+                      main = users[0]["login"] if users and users[0] else None
+                      coauthors = {u["login"]: u for u in users[1:] if u and u["login"] != main}
+                      for login, user in coauthors.items():
+                          if login.endswith("[bot]"):
+                              continue
+                          entry = found.setdefault(login, {
+                              "login": login,
+                              "type": "User",
+                              "html_url": user["url"],
+                              "avatar_url": f"https://avatars.githubusercontent.com/u/{user['databaseId']}?v=4",
+                              "contributions": 0,
+                          })
+                          entry["contributions"] += 1
+                  if not history["pageInfo"]["hasNextPage"]:
+                      return list(found.values())
+                  cursor = history["pageInfo"]["endCursor"]
 
           # Fetch all repositories in the organization (every page; an API error fails the run)
           repos = fetch_pages(f"https://api.github.com/orgs/{org}/repos", strict=True)
@@ -142,6 +199,10 @@ jobs:
               # strict: an API error fails the run and keeps the previous lists, instead of
               # silently dropping people. An empty repository answers 204, which is no error.
               repo_contribs = fetch_pages(contributors_url, strict=True)
+              # Private repositories would need the Contents permission, and the history of a
+              # fork is mostly the work of the original project.
+              if not repo.get("private") and not repo.get("fork"):
+                  repo_contribs += fetch_coauthors(api_name)
               if repo_contribs:
 
                   for contributor in repo_contribs:
@@ -213,6 +274,36 @@ jobs:
               }
           sorted_testers = sorted(testers.items(), key=lambda x: x[0].lower())
 
+          # Legal reviewers: members of these teams, listed even without any commit. The names
+          # become public, so ask the members of a team (e.g. unislegal) before adding it.
+          LEGAL_TEAMS = ["unisdpo"]
+          LEGAL_REPO = "legal-documentation"
+          reviewers = {}
+          reviewer_logins = set()  # every member, including those who also contribute or test
+          for team in LEGAL_TEAMS:
+              team_members = fetch_pages(
+                  f"https://api.github.com/orgs/{org}/teams/{team}/members",
+                  strict=os.getenv("HAVE_APP_TOKEN") == "true",
+              )
+              if not team_members:
+                  print(f"No members found in the {team} team: the token may not be allowed to list them.")
+              for member in team_members:
+                  login = member["login"]
+                  if is_bot(member):
+                      continue
+                  reviewer_logins.add(login)
+                  if login in contributors or login in testers:
+                      continue
+                  reviewers[login] = {
+                      "html_url": member["html_url"],
+                      "avatar_url": member["avatar_url"],
+                      "repos": {
+                          LEGAL_REPO: {"url": f"{ORG_URL}/{LEGAL_REPO}", "contributions": 0, "percentage": 0}
+                      },
+                      "contributions": 0
+                  }
+          sorted_reviewers = sorted(reviewers.items(), key=lambda x: x[0].lower())
+
           # contributors.json is read by the frontend: its structure, order and values must not
           # change. Everything from here to the end of the README only affects the README.
           VISIBLE_REPOS = 6  # the remaining repositories fold into a "+N more" toggle
@@ -243,8 +334,11 @@ jobs:
               found = []
               if login in MAINTAINERS:
                   found.append("\U0001F9ED&nbsp;**Maintainer**")
-              if login in contributors:
+              # The legal documents are text: working only on them is not a code contribution.
+              if login in contributors and set(contributors[login]["repos"]) != {LEGAL_REPO}:
                   found.append("\U0001F4BB&nbsp;Code")
+              if login in reviewer_logins:
+                  found.append("\u2696\uFE0F&nbsp;Legal&nbsp;review")
               if login in tester_logins:
                   found.append("\U0001F9EA&nbsp;Testing")
               return "<br>".join(found)
@@ -302,7 +396,7 @@ jobs:
               f.write("---\n\n")
               f.write("## \U0001F64C Our Contributors\n\n")
               f.write("The people behind the project, in alphabetical order, and what they have worked on:\n\n")
-              write_people(f, sorted(sorted_contributors + sorted_testers, key=lambda x: x[0].lower()))
+              write_people(f, sorted(sorted_contributors + sorted_testers + sorted_reviewers, key=lambda x: x[0].lower()))
 
               if contributors:
                   f.write("\n## \U0001F4AC Who to ask\n\n")
@@ -317,16 +411,16 @@ jobs:
                   write_bots(f, sorted_bots)
 
           contribs = []
-          for login, info in sorted_contributors + sorted_testers + sorted_bots:
+          for login, info in sorted_contributors + sorted_testers + sorted_reviewers + sorted_bots:
               infoc = info.copy()
               infoc["name"] = login
-              infoc["type"] = "Bot" if login in bots else "Tester" if login in testers else "User"
+              infoc["type"] = "Bot" if login in bots else "Tester" if login in testers else "Reviewer" if login in reviewers else "User"
               contribs.append(infoc)
 
           with open('contributors.json', 'w', encoding='utf-8') as f:
               json.dump(contribs, f, ensure_ascii=False, indent=4)
 
-          print(f"Updated profile/README.md with {len(contributors)} contributors, {len(testers)} testers and {len(bots)} bots ({private_seen} private repositories included).")
+          print(f"Updated profile/README.md with {len(contributors)} contributors, {len(testers)} testers, {len(reviewers)} legal reviewers and {len(bots)} bots ({private_seen} private repositories included).")
           if private_seen == 0:
               print("No private repository was visible: the token only sees public repositories.")
           if not members:
