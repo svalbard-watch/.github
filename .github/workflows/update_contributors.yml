@@ -330,12 +330,15 @@ jobs:
           # GitHub logins shown as maintainers in the README. Edit this list by hand.
           MAINTAINERS = {"LouisPauchet"}
 
+          def only_legal(login):
+              """The legal documents are text: working only on them is not a code contribution."""
+              return login in contributors and set(contributors[login]["repos"]) == {LEGAL_REPO}
+
           def roles(login):
               found = []
               if login in MAINTAINERS:
                   found.append("\U0001F9ED&nbsp;**Maintainer**")
-              # The legal documents are text: working only on them is not a code contribution.
-              if login in contributors and set(contributors[login]["repos"]) != {LEGAL_REPO}:
+              if login in contributors and not only_legal(login):
                   found.append("\U0001F4BB&nbsp;Code")
               if login in reviewer_logins:
                   found.append("\u2696\uFE0F&nbsp;Legal&nbsp;review")
@@ -410,11 +413,20 @@ jobs:
                   f.write("Automation that also contributes directly:\n\n")
                   write_bots(f, sorted_bots)
 
+          def entry_type(login):
+              if login in bots:
+                  return "Bot"
+              if login in testers:
+                  return "Tester"
+              if login in reviewers or (login in reviewer_logins and only_legal(login)):
+                  return "Reviewer"
+              return "User"
+
           contribs = []
           for login, info in sorted_contributors + sorted_testers + sorted_reviewers + sorted_bots:
               infoc = info.copy()
               infoc["name"] = login
-              infoc["type"] = "Bot" if login in bots else "Tester" if login in testers else "Reviewer" if login in reviewers else "User"
+              infoc["type"] = entry_type(login)
               contribs.append(infoc)
 
           with open('contributors.json', 'w', encoding='utf-8') as f:
