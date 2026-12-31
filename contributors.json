@@ -10,8 +10,8 @@
             },
             "swi-metobs-backend": {
                 "url": "https://github.com/svalbard-watch/swi-metobs-backend",
-                "contributions": 227,
-                "percentage": 93.8
+                "contributions": 229,
+                "percentage": 93.85
             },
             "swi-metobs-caching": {
                 "url": "https://github.com/svalbard-watch/swi-metobs-caching",
@@ -116,7 +116,7 @@
             "legal-documentation": {
                 "url": "https://github.com/svalbard-watch/legal-documentation",
                 "contributions": 57,
-                "percentage": 100.0
+                "percentage": 91.94
             },
             "umani-production-deployment": {
                 "url": "https://github.com/svalbard-watch/umani-production-deployment",
@@ -134,7 +134,7 @@
                 "percentage": 100.0
             }
         },
-        "contributions": 3373,
+        "contributions": 3375,
         "name": "LouisPauchet",
         "type": "User"
     },
@@ -172,6 +172,20 @@
         "type": "User"
     },
     {
+        "html_url": "https://github.com/ragnhildu",
+        "avatar_url": "https://avatars.githubusercontent.com/u/355325250?v=4",
+        "repos": {
+            "legal-documentation": {
+                "url": "https://github.com/svalbard-watch/legal-documentation",
+                "contributions": 5,
+                "percentage": 8.06
+            }
+        },
+        "contributions": 5,
+        "name": "ragnhildu",
+        "type": "Reviewer"
+    },
+    {
         "html_url": "https://github.com/bacchinl",
         "avatar_url": "https://avatars.githubusercontent.com/u/223458525?v=4",
         "repos": {
@@ -206,7 +220,7 @@
             "swi-metobs-backend": {
                 "url": "https://github.com/svalbard-watch/swi-metobs-backend",
                 "contributions": 15,
-                "percentage": 6.2
+                "percentage": 6.15
             },
             "swi-metobs-caching": {
                 "url": "https://github.com/svalbard-watch/swi-metobs-caching",
