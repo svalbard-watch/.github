@@ -70,7 +70,7 @@
             },
             "Private repositories": {
                 "url": "https://github.com/svalbard-watch",
-                "contributions": 163,
+                "contributions": 151,
                 "percentage": 100.0
             },
             "swi-map-layers": {
@@ -113,6 +113,11 @@
                 "contributions": 43,
                 "percentage": 100.0
             },
+            "legal-documentation": {
+                "url": "https://github.com/svalbard-watch/legal-documentation",
+                "contributions": 57,
+                "percentage": 100.0
+            },
             "umani-production-deployment": {
                 "url": "https://github.com/svalbard-watch/umani-production-deployment",
                 "contributions": 38,
@@ -129,7 +134,7 @@
                 "percentage": 100.0
             }
         },
-        "contributions": 3325,
+        "contributions": 3370,
         "name": "LouisPauchet",
         "type": "User"
     },
