@@ -177,7 +177,7 @@ jobs:
           # all the others are merged into one anonymous entry. The address of a private
           # repository would 404 for visitors, and the About page needs a url for every
           # entry, so these entries link to the organisation page.
-          PUBLIC_PRIVATE_NAMES = {"swi-frontend"}
+          PUBLIC_PRIVATE_NAMES = {"swi-frontend", "swi-visual-identity"}
           PRIVATE_GROUP = "Private repositories"
           ORG_URL = f"https://github.com/{org}"
           private_seen = 0
