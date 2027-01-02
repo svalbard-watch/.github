@@ -5,8 +5,8 @@
         "repos": {
             "swi-frontend": {
                 "url": "https://github.com/svalbard-watch",
-                "contributions": 337,
-                "percentage": 55.25
+                "contributions": 367,
+                "percentage": 57.34
             },
             "swi-metobs-backend": {
                 "url": "https://github.com/svalbard-watch/swi-metobs-backend",
@@ -70,7 +70,7 @@
             },
             "Private repositories": {
                 "url": "https://github.com/svalbard-watch",
-                "contributions": 151,
+                "contributions": 147,
                 "percentage": 100.0
             },
             "swi-map-layers": {
@@ -80,7 +80,7 @@
             },
             ".github": {
                 "url": "https://github.com/svalbard-watch/.github",
-                "contributions": 57,
+                "contributions": 58,
                 "percentage": 100.0
             },
             "SWI": {
@@ -113,6 +113,11 @@
                 "contributions": 43,
                 "percentage": 100.0
             },
+            "swi-visual-identity": {
+                "url": "https://github.com/svalbard-watch",
+                "contributions": 4,
+                "percentage": 100.0
+            },
             "legal-documentation": {
                 "url": "https://github.com/svalbard-watch/legal-documentation",
                 "contributions": 57,
@@ -134,7 +139,7 @@
                 "percentage": 100.0
             }
         },
-        "contributions": 3416,
+        "contributions": 3447,
         "name": "LouisPauchet",
         "type": "User"
     },
@@ -145,7 +150,7 @@
             "swi-frontend": {
                 "url": "https://github.com/svalbard-watch",
                 "contributions": 273,
-                "percentage": 44.75
+                "percentage": 42.66
             }
         },
         "contributions": 273,
@@ -197,6 +202,20 @@
         },
         "contributions": 0,
         "name": "bacchinl",
+        "type": "Tester"
+    },
+    {
+        "html_url": "https://github.com/d-puncak",
+        "avatar_url": "https://avatars.githubusercontent.com/u/349384791?v=4",
+        "repos": {
+            "Testers": {
+                "url": "https://github.com/svalbard-watch",
+                "contributions": 0,
+                "percentage": 0
+            }
+        },
+        "contributions": 0,
+        "name": "d-puncak",
         "type": "Tester"
     },
     {
